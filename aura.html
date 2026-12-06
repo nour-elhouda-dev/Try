@@ -2,8 +2,8 @@
 <html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>AURA STUDY | Global Focus & Study Companion</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURA STUDY — Global Focus & Study Companion</title>
   <style>
     :root {
       --bg: #090d16;
@@ -13,568 +13,478 @@
       --muted: #94a3b8;
       --accent: #6366f1;
       --accent-2: #ec4899;
-      --border: rgba(255, 255, 255, 0.1);
-      --success: #10b981;
+      --border: rgba(148, 163, 184, 0.22);
       --danger: #ef4444;
-      --glass: rgba(17, 24, 39, 0.78);
+      --success: #10b981;
     }
-
     body.light {
       --bg: #f1f5f9;
       --surface: #ffffff;
       --surface-2: #e2e8f0;
       --text: #0f172a;
       --muted: #475569;
-      --border: rgba(15, 23, 42, 0.12);
-      --glass: rgba(255, 255, 255, 0.82);
+      --border: rgba(15, 23, 42, 0.14);
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
-      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg);
       color: var(--text);
       min-height: 100vh;
+      padding: 16px;
       background-size: cover;
       background-position: center;
       background-attachment: fixed;
-      transition: background-color 0.3s, color 0.3s;
-      overflow-x: hidden;
+      transition: background-color 0.25s, color 0.25s;
     }
-
-    body.has-wallpaper::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.45);
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    body.light.has-wallpaper::before {
-      background: rgba(255, 255, 255, 0.35);
-    }
-
-    .app-wrapper {
-      position: relative;
-      z-index: 1;
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 16px;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* Screens Control */
-    .screen { display: none; animation: fadeIn 0.4s ease; }
-    .screen.active { display: flex; flex-direction: column; flex: 1; }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Cards & Controls */
+    .container { max-width: 840px; margin: 0 auto; position: relative; z-index: 2; }
     .card {
-      background: var(--glass);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 20px;
-      margin-bottom: 16px;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
     }
-
+    .screen, .subpage { display: none; }
+    .screen.active, .subpage.active { display: block; }
     .btn {
+      width: 100%;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #fff;
-      border: none;
-      padding: 12px 20px;
+      border: 0;
+      padding: 12px 16px;
       border-radius: 12px;
-      font-weight: 600;
+      font-weight: 700;
       font-size: 14px;
       cursor: pointer;
-      transition: transform 0.15s, opacity 0.2s;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
+      margin-top: 8px;
     }
-    .btn:active { transform: scale(0.97); }
-    .btn-secondary {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .btn-sm { padding: 8px 14px; font-size: 13px; border-radius: 10px; }
-
-    input, select {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 14px;
-      margin-top: 6px;
-      margin-bottom: 14px;
-      outline: none;
-    }
-    input:focus, select:focus { border-color: var(--accent); }
-    label { font-size: 13px; color: var(--muted); font-weight: 600; }
-
-    /* Screen 1: Language Grid */
+    .btn-sec { background: var(--surface-2); color: var(--text); }
+    .btn-sm { width: auto; padding: 8px 12px; font-size: 12px; margin-top: 0; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .row .btn-grow { flex: 1; }
     .lang-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
-      gap: 10px;
-      margin: 20px 0;
+      grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+      gap: 8px;
+      margin: 14px 0;
     }
     .lang-item {
-      background: var(--surface);
+      padding: 10px;
+      border-radius: 10px;
       border: 1px solid var(--border);
-      padding: 12px;
-      border-radius: 14px;
+      background: var(--bg);
       text-align: center;
+      font-size: 13px;
+      font-weight: 600;
       cursor: pointer;
-      transition: 0.2s;
+    }
+    .lang-item.active { border-color: var(--accent); background: rgba(99, 102, 241, 0.18); }
+    label { display: block; font-size: 13px; font-weight: 600; margin-top: 8px; }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      margin-top: 4px;
       font-size: 14px;
-      font-weight: 600;
     }
-    .lang-item:hover, .lang-item.selected {
-      border-color: var(--accent);
-      background: rgba(99, 102, 241, 0.18);
-    }
-
-    /* Humanoid Robot SVG */
-    .robot-stage {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 20px 10px;
-    }
-    .robot-avatar {
-      width: 150px;
-      height: 150px;
-      animation: floatBot 3s ease-in-out infinite;
-    }
-    .robot-head-mini {
-      width: 82px;
-      height: 82px;
-      margin: 0 auto 8px;
-      animation: floatBot 3s ease-in-out infinite;
-    }
-    @keyframes floatBot {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-7px); }
-    }
-    .speech-bubble {
-      background: var(--surface);
-      border: 1px solid var(--accent);
-      border-radius: 18px;
-      padding: 16px 20px;
-      max-width: 440px;
-      margin: 14px auto;
-      font-size: 15px;
-      line-height: 1.6;
-      box-shadow: 0 10px 25px rgba(99, 102, 241, 0.18);
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* Top Header & Navigation */
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 16px;
-      background: var(--glass);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-    .status-pill {
-      font-size: 12px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .online-pill { background: rgba(16, 185, 129, 0.16); color: #10b981; }
-    .offline-pill { background: rgba(239, 68, 68, 0.16); color: #ef4444; }
-
-    .nav-tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 16px;
-    }
+    .nav-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
     .tab-btn {
-      background: var(--glass);
-      border: 1px solid var(--border);
-      color: var(--muted);
       padding: 10px 6px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: center;
-    }
-    .tab-btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-
-    .subpage { display: none; }
-    .subpage.active { display: block; animation: fadeIn 0.3s ease; }
-
-    /* Clock & Timer */
-    .live-clock {
-      font-size: 36px;
-      font-weight: 800;
-      letter-spacing: 2px;
-      text-align: center;
-      font-variant-numeric: tabular-nums;
-    }
-    .live-date {
-      text-align: center;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
       color: var(--muted);
-      font-size: 13px;
-      margin-bottom: 10px;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
     }
-    .timer-display {
-      font-size: 54px;
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .big-num {
+      font-size: 42px;
       font-weight: 800;
       text-align: center;
-      margin: 14px 0;
+      margin: 10px 0;
       font-variant-numeric: tabular-nums;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
     }
-    .timer-controls {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    /* Task List */
     .task-item {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 10px;
-      padding: 12px;
-      background: var(--surface);
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      margin-bottom: 8px;
+      margin-top: 8px;
     }
-    .task-item.done span.task-title { text-decoration: line-through; opacity: 0.6; }
     .badge {
       font-size: 11px;
-      padding: 3px 8px;
-      border-radius: 8px;
-      background: rgba(99, 102, 241, 0.2);
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.16);
       color: var(--accent);
       font-weight: 700;
     }
-
-    /* Globe Canvas */
-    .globe-box {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+    .robot-anim { animation: floatRobot 2.8s ease-in-out infinite; transform-origin: center; }
+    @keyframes floatRobot {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
     }
-    #globeCanvas {
-      width: 100%;
-      max-width: 340px;
-      height: 340px;
-      cursor: grab;
-    }
-    .pin-feed {
-      width: 100%;
-      max-height: 220px;
-      overflow-y: auto;
-      margin-top: 12px;
-    }
-
-    /* Focus Wallpaper Mode (Only Clock, Timer, Tasks) */
-    body.focus-wallpaper .topbar,
-    body.focus-wallpaper .nav-tabs,
-    body.focus-wallpaper .hide-in-focus {
-      display: none !important;
-    }
+    body.focus-mode .focus-hide { display: none !important; }
     #exitFocusBtn {
       display: none;
       position: fixed;
-      bottom: 18px;
-      right: 18px;
-      z-index: 99;
+      bottom: 16px;
+      right: 16px;
+      z-index: 60;
+      width: auto;
     }
-    body.focus-wallpaper #exitFocusBtn {
-      display: inline-flex;
-    }
-
-    /* Toast Notification */
-    #toast {
-      position: fixed;
-      top: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--surface);
-      border: 1px solid var(--accent);
-      color: var(--text);
-      padding: 12px 20px;
-      border-radius: 14px;
-      font-size: 14px;
-      font-weight: 600;
-      z-index: 1000;
-      display: none;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
-    }
-
-    .color-dots { display: flex; gap: 10px; margin: 10px 0 16px; }
-    .color-dot {
-      width: 32px; height: 32px; border-radius: 50%; cursor: pointer;
-      border: 2px solid #fff;
-    }
+    body.focus-mode #exitFocusBtn { display: inline-block; }
   </style>
 </head>
 <body>
+  <button id="exitFocusBtn" class="btn" onclick="setFocusMode(false)">Exit Focus Mode</button>
 
-<div id="toast"></div>
-<button id="exitFocusBtn" class="btn btn-sm" onclick="toggleFocusWallpaper(false)">Exit Focus View</button>
-
-<div class="app-wrapper">
-
-  <!-- STEP 1: LANGUAGE SELECTION (Default English) -->
-  <section id="screen-lang" class="screen active">
-    <div class="card" style="margin-top: auto; margin-bottom: auto;">
-      <h2 style="text-align:center; margin-bottom:6px;">Choose Your Language</h2>
-      <p style="text-align:center; color:var(--muted); font-size:13px;">Select your preferred language to start your global study journey</p>
-      <div class="lang-grid" id="langGrid"></div>
-      <div style="text-align:center;">
-        <button class="btn" style="width:100%;" onclick="goToRobot()">Continue</button>
+  <div class="container">
+    <!-- 1. Language Selection Screen -->
+    <section id="screen-lang" class="screen active">
+      <div class="card">
+        <h2 id="lblLangTitle">Choose Your Language</h2>
+        <p id="lblLangSub" style="color:var(--muted);font-size:13px;margin-top:4px">Select your preferred language to start AURA STUDY</p>
+        <div class="lang-grid" id="langGrid"></div>
+        <button class="btn" id="btnContinueLang" onclick="goToRobot()">Continue</button>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- STEP 2: HUMANOID ROBOT WELCOME (Silent Text Animation) -->
-  <section id="screen-robot" class="screen">
-    <div class="card robot-stage" style="margin-top: auto; margin-bottom: auto;">
-      <!-- Humanoid AI Robot SVG -->
-      <svg class="robot-avatar" viewBox="0 0 200 200" fill="none">
-        <defs>
-          <linearGradient id="botGrad" x1="0" y1="0" x2="200" y2="200">
-            <stop offset="0%" stop-color="#818cf8"/>
-            <stop offset="100%" stop-color="#ec4899"/>
-          </linearGradient>
-        </defs>
-        <!-- Halo -->
-        <circle cx="100" cy="100" r="88" stroke="url(#botGrad)" stroke-width="2" stroke-dasharray="6 6"/>
-        <!-- Shoulders / Torso -->
-        <path d="M45 178 C45 145, 155 145, 155 178" fill="#1e293b" stroke="url(#botGrad)" stroke-width="3"/>
-        <circle cx="100" cy="162" r="8" fill="#6366f1"/>
-        <!-- Neck -->
-        <rect x="88" y="126" width="24" height="18" rx="6" fill="#334155"/>
-        <!-- Humanoid Head -->
-        <rect x="56" y="42" width="88" height="88" rx="34" fill="#f8fafc" stroke="url(#botGrad)" stroke-width="4"/>
-        <!-- Face Visor -->
-        <rect x="66" y="58" width="68" height="46" rx="20" fill="#0f172a"/>
-        <!-- Expressive Eyes -->
-        <circle cx="85" cy="80" r="7" fill="#38bdf8"/>
-        <circle cx="115" cy="80" r="7" fill="#38bdf8"/>
-        <circle cx="87" cy="78" r="2.5" fill="#ffffff"/>
-        <circle cx="117" cy="78" r="2.5" fill="#ffffff"/>
-        <!-- Gentle Smile -->
-        <path d="M90 93 Q100 100 110 93" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
-        <!-- Ear Nodes -->
-        <rect x="46" y="72" width="10" height="26" rx="5" fill="#6366f1"/>
-        <rect x="144" y="72" width="10" height="26" rx="5" fill="#ec4899"/>
-      </svg>
-
-      <div class="speech-bubble" id="robotSpeech">Hello! Welcome to AURA STUDY.</div>
-
-      <div style="display:flex; gap:10px; width:100%; max-width:360px; margin-top:10px;">
-        <button class="btn btn-secondary" style="flex:1;" onclick="nextRobotLine()" id="btnNextLine">Next</button>
-        <button class="btn" style="flex:1;" onclick="goToAuth()" id="btnStartSetup">Create Profile</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- STEP 3: QUESTIONS & LOGIN WITH ROBOT GUIDE ABOVE -->
-  <section id="screen-auth" class="screen">
-    <div class="card" style="margin-top:auto; margin-bottom:auto;">
-      <!-- Robot Head Guiding User -->
-      <div style="text-align:center;">
-        <svg class="robot-head-mini" viewBox="0 0 120 120" fill="none">
-          <rect x="20" y="16" width="80" height="80" rx="30" fill="#f8fafc" stroke="#6366f1" stroke-width="4"/>
-          <rect x="30" y="32" width="60" height="40" rx="16" fill="#0f172a"/>
-          <circle cx="48" cy="51" r="6" fill="#38bdf8"/>
-          <circle cx="72" cy="51" r="6" fill="#38bdf8"/>
-          <path d="M52 63 Q60 69 68 63" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- 2. AI Humanoid Robot Welcome Screen -->
+    <section id="screen-robot" class="screen">
+      <div class="card" style="text-align:center">
+        <svg class="robot-anim" width="120" height="120" viewBox="0 0 120 120">
+          <rect x="22" y="18" width="76" height="74" rx="28" fill="#f8fafc" stroke="#6366f1" stroke-width="4" />
+          <rect x="32" y="34" width="56" height="34" rx="14" fill="#0f172a" />
+          <circle cx="49" cy="51" r="5.5" fill="#38bdf8" />
+          <circle cx="71" cy="51" r="5.5" fill="#38bdf8" />
+          <path d="M51 60 Q60 66 69 60" stroke="#38bdf8" stroke-width="2.5" fill="none" stroke-linecap="round" />
+          <line x1="60" y1="8" x2="60" y2="18" stroke="#ec4899" stroke-width="3.5" stroke-linecap="round" />
+          <circle cx="60" cy="7" r="4.5" fill="#ec4899" />
+          <rect x="38" y="94" width="44" height="16" rx="8" fill="#6366f1" />
         </svg>
-        <p id="authRobotHint" style="color:var(--accent); font-size:13px; font-weight:700; margin-bottom:14px;">
-          Fill in your profile details below so I can track your global rank!
-        </p>
+        <p id="robotSpeech" style="background:var(--bg);border:1px solid var(--border);padding:14px;border-radius:12px;margin:12px 0;font-size:15px;line-height:1.6"></p>
+        <div class="row">
+          <button class="btn btn-sec btn-grow" id="btnNextGreeting" onclick="cycleRobotGreeting()">Next Greeting</button>
+          <button class="btn btn-grow" id="btnGoAuth" onclick="showScreen('screen-auth')">Profile & Questions</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Registration & Validation Questions Screen -->
+    <section id="screen-auth" class="screen">
+      <div class="card">
+        <div style="text-align:center;margin-bottom:10px">
+          <svg width="68" height="68" viewBox="0 0 120 120">
+            <rect x="22" y="18" width="76" height="74" rx="28" fill="#f8fafc" stroke="#6366f1" stroke-width="4" />
+            <rect x="32" y="34" width="56" height="34" rx="14" fill="#0f172a" />
+            <circle cx="49" cy="51" r="5.5" fill="#38bdf8" />
+            <circle cx="71" cy="51" r="5.5" fill="#38bdf8" />
+          </svg>
+          <div style="font-size:13px;font-weight:700;color:var(--accent);margin-top:4px">AURA Guide — Complete your profile questions</div>
+        </div>
+        <form onsubmit="handleAuthSubmit(event)">
+          <label for="inName">Full Name</label>
+          <input id="inName" type="text" required placeholder="Enter your name" />
+          <div class="row">
+            <div style="flex:1;min-width:140px">
+              <label for="inGender">Gender</label>
+              <select id="inGender">
+                <option value="Female">Female</option>
+                <option value="Male">Male</option>
+              </select>
+            </div>
+            <div style="flex:1;min-width:140px">
+              <label for="inAge">Age</label>
+              <input id="inAge" type="number" min="8" max="99" required placeholder="18" />
+            </div>
+          </div>
+          <div class="row">
+            <div style="flex:1;min-width:150px">
+              <label for="inDob">Date of Birth</label>
+              <input id="inDob" type="date" required />
+            </div>
+            <div style="flex:1;min-width:150px">
+              <label for="inCountry">Country</label>
+              <input id="inCountry" type="text" required placeholder="Algeria" />
+            </div>
+          </div>
+          <label for="inEmail">Email</label>
+          <input id="inEmail" type="email" required placeholder="student@example.com" />
+          <label for="inPass">Password</label>
+          <input id="inPass" type="password" minlength="4" required placeholder="••••••••" />
+          <button class="btn" type="submit">Save & Enter Study Workspace</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 4. Main Study Workspace -->
+    <section id="screen-app" class="screen">
+      <div class="card focus-hide">
+        <div class="row" style="justify-content:space-between">
+          <div>
+            <strong id="topStudentName">Student</strong>
+            <div id="topStudySummary" style="font-size:12px;color:var(--muted)">0h 0m studied</div>
+          </div>
+          <div class="row">
+            <button class="btn btn-sec btn-sm" id="btnToggleNet" onclick="toggleConnectionMode()">Online</button>
+            <button class="btn btn-sec btn-sm" onclick="showScreen('screen-lang')">Language</button>
+          </div>
+        </div>
       </div>
 
-      <form onsubmit="completeRegistration(event)">
-        <label id="lblName">Full Name</label>
-        <input type="text" id="inpName" required placeholder="Nour Elhouda" />
+      <div class="nav-tabs focus-hide">
+        <button class="tab-btn active" onclick="switchSubpage('sub-study', this)">Study</button>
+        <button class="tab-btn" onclick="switchSubpage('sub-globe', this)">Globe & Rank</button>
+        <button class="tab-btn" onclick="switchSubpage('sub-theme', this)">Theme & BG</button>
+        <button class="tab-btn" onclick="switchSubpage('sub-profile', this)">Account</button>
+      </div>
 
-        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
-          <div>
-            <label id="lblGender">Gender</label>
-            <select id="inpGender" required>
-              <option value="female">Female</option>
-              <option value="male">Male</option>
+      <!-- Subpage A: Clock, Subject Timer & Task Manager -->
+      <div id="sub-study" class="subpage active">
+        <div class="card">
+          <div class="big-num" id="liveClock">00:00:00</div>
+          <div id="liveDate" style="text-align:center;font-size:12px;color:var(--muted)"></div>
+        </div>
+
+        <div class="card">
+          <div class="row" style="justify-content:space-between">
+            <strong>Study Timer</strong>
+            <select id="timerSubject" style="width:auto;min-width:160px;margin:0">
+              <option value="Mathematics">Mathematics</option>
+              <option value="Physics">Physics</option>
+              <option value="Natural Sciences">Natural Sciences</option>
+              <option value="English">English</option>
+              <option value="Philosophy">Philosophy</option>
+              <option value="Computer Science">Computer Science</option>
             </select>
           </div>
-          <div>
-            <label id="lblAge">Age</label>
-            <input type="number" id="inpAge" min="8" max="99" required placeholder="18" />
+          <div class="row" style="margin-top:10px">
+            <button class="btn btn-sec btn-sm" onclick="setTimerMinutes(25)">25m Pomodoro</button>
+            <button class="btn btn-sec btn-sm" onclick="setTimerMinutes(50)">50m Deep Focus</button>
+            <button class="btn btn-sec btn-sm" onclick="setTimerMinutes(15)">15m Review</button>
+          </div>
+          <div class="big-num" id="timerDisplay">25:00</div>
+          <div class="row">
+            <button class="btn btn-grow" onclick="startTimer()">Start</button>
+            <button class="btn btn-sec btn-grow" onclick="pauseTimer()">Pause</button>
+            <button class="btn btn-sec btn-grow" onclick="resetTimer()">Reset</button>
+            <button class="btn btn-sec btn-grow" onclick="sendReminder()">Reminder</button>
           </div>
         </div>
 
-        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
-          <div>
-            <label id="lblDob">Date of Birth</label>
-            <input type="date" id="inpDob" required />
+        <div class="card">
+          <h3 style="margin-bottom:8px">Tasks & Subjects</h3>
+          <div class="row">
+            <input id="taskTitleInput" type="text" placeholder="Task title (e.g. Solve exercises)" style="flex:2;min-width:160px;margin:0" />
+            <input id="taskSubjInput" type="text" placeholder="Subject" style="flex:1;min-width:110px;margin:0" />
+            <button class="btn btn-sm" onclick="addStudyTask()">Add</button>
           </div>
-          <div>
-            <label id="lblCountry">Country / Region</label>
-            <select id="inpCountry">
-              <option value="Algeria">Algeria</option>
-              <option value="Japan">Japan</option>
-              <option value="USA">United States</option>
-              <option value="France">France</option>
-              <option value="Saudi Arabia">Saudi Arabia</option>
-              <option value="India">India</option>
-              <option value="China">China</option>
-              <option value="UK">United Kingdom</option>
-            </select>
+          <div id="tasksContainer"></div>
+        </div>
+      </div>
+
+      <!-- Subpage B: 3D Globe, Rank & Friend Challenge Link -->
+      <div id="sub-globe" class="subpage">
+        <div id="offlineNotice" class="card" style="display:none;border-color:var(--danger);text-align:center">
+          <h3 style="color:var(--danger)">Offline Mode Active</h3>
+          <p style="font-size:13px;color:var(--muted);margin-top:6px">
+            Global rank, live globe pins, and sharing require internet. Your clock, timer, and tasks work offline.
+          </p>
+        </div>
+
+        <div id="onlineGlobePanel">
+          <div class="card">
+            <div class="row" style="justify-content:space-between">
+              <div>
+                <div style="font-size:12px;color:var(--muted)">Global Student Rank</div>
+                <div id="globalRankValue" style="font-size:24px;font-weight:800;color:var(--accent)">#1,420</div>
+              </div>
+              <button class="btn btn-sm" onclick="copyChallengeLink()">Share Challenge Link</button>
+            </div>
+          </div>
+
+          <div class="card" style="text-align:center">
+            <canvas id="globeCanvas" width="300" height="300" style="max-width:100%"></canvas>
+            <div id="globePinsList" style="text-align:left;margin-top:10px"></div>
           </div>
         </div>
-
-        <label id="lblEmail">Email Address</label>
-        <input type="email" id="inpEmail" required placeholder="student@example.com" />
-
-        <label id="lblPass">Password</label>
-        <input type="password" id="inpPass" required placeholder="••••••••" />
-
-        <button type="submit" class="btn" style="width:100%;" id="btnSaveAccount">Save & Enter Study Space</button>
-      </form>
-    </div>
-  </section>
-
-  <!-- STEP 4: MAIN APPLICATION (MULTI-PAGE TABS) -->
-  <section id="screen-app" class="screen">
-
-    <!-- Top Header -->
-    <div class="topbar">
-      <div>
-        <strong id="displayUserName">Student</strong>
-        <div style="font-size:12px; color:var(--muted);" id="displayTotalHours">Total Study: 0h 0m</div>
       </div>
 
-      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-        <span id="netStatusBadge" class="status-pill online-pill">Online</span>
-        <button class="btn btn-secondary btn-sm" onclick="toggleSimulatedOffline()" id="btnNetToggle">Simulate Offline</button>
-        <button class="btn btn-secondary btn-sm" onclick="switchScreen('screen-lang')">Language</button>
-      </div>
-    </div>
-
-    <!-- Navigation Tabs -->
-    <div class="nav-tabs">
-      <button class="tab-btn active" onclick="openTab('tab-study', this)" id="navStudy">Study & Timer</button>
-      <button class="tab-btn" onclick="openTab('tab-globe', this)" id="navGlobe">World & Rank</button>
-      <button class="tab-btn" onclick="openTab('tab-theme', this)" id="navTheme">Themes & BG</button>
-      <button class="tab-btn" onclick="openTab('tab-profile', this)" id="navProfile">Profile</button>
-    </div>
-
-    <!-- SUBPAGE 1: STUDY, CLOCK, TIMER, TASKS (Works Offline) -->
-    <div id="tab-study" class="subpage active">
-      <!-- Live Clock -->
-      <div class="card">
-        <div class="live-clock" id="liveClock">00:00:00</div>
-        <div class="live-date" id="liveDate">Loading date...</div>
-      </div>
-
-      <!-- Subject Timer -->
-      <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-          <strong id="lblActiveSubject">Study Timer</strong>
-          <select id="timerSubjectSelect" style="width:auto; margin:0; padding:6px 12px;">
-            <option value="Mathematics">Mathematics</option>
-            <option value="Physics">Physics</option>
-            <option value="Natural Sciences">Natural Sciences</option>
-            <option value="English">English</option>
-            <option value="Philosophy">Philosophy</option>
-            <option value="Programming">Programming</option>
-          </select>
-        </div>
-
-        <div style="display:flex; gap:8px; justify-content:center; margin-top:12px;">
-          <button class="btn btn-secondary btn-sm" onclick="setTimerPreset(25)">25m Pomodoro</button>
-          <button class="btn btn-secondary btn-sm" onclick="setTimerPreset(50)">50m Deep Focus</button>
-          <button class="btn btn-secondary btn-sm" onclick="setTimerPreset(0)">Stopwatch</button>
-        </div>
-
-        <div class="timer-display" id="timerDisplay">25:00</div>
-
-        <div class="timer-controls">
-          <button class="btn" onclick="startTimer()" id="btnStartTimer">Start</button>
-          <button class="btn btn-secondary" onclick="pauseTimer()" id="btnPauseTimer">Pause</button>
-          <button class="btn btn-secondary" onclick="resetTimer()" id="btnResetTimer">Reset</button>
-          <button class="btn btn-secondary" onclick="enableBrowserNotifications()" id="btnNotify">Reminders</button>
-        </div>
-      </div>
-
-      <!-- Study Tasks & Subjects Schedule -->
-      <div class="card">
-        <h3 style="margin-bottom:10px;" id="lblTaskSchedule">Study Schedule & Tasks</h3>
-        <div style="display:grid; grid-template-columns: 2fr 1fr auto; gap:8px;">
-          <input type="text" id="newTaskInput" placeholder="e.g. Solve 5 calculus exercises" style="margin:0;" />
-          <input type="text" id="newTaskSubject" placeholder="Subject" style="margin:0;" />
-          <button class="btn" onclick="addTask()" id="btnAddTask">+</button>
-        </div>
-        <div id="taskList" style="margin-top:14px;"></div>
-      </div>
-    </div>
-
-    <!-- SUBPAGE 2: 3D GLOBE, GLOBAL RANK & FRIEND CHALLENGES (Requires Internet) -->
-    <div id="tab-globe" class="subpage">
-      <div id="offlineWarning" class="card" style="display:none; border-color:var(--danger); text-align:center;">
-        <h3 style="color:var(--danger); margin-bottom:8px;">Internet Connection Required</h3>
-        <p style="color:var(--muted); font-size:14px;">
-          Global ranking, live student pins on Earth, and multiplayer challenges require an active internet connection. Clock, Timer, and Tasks continue working offline.
-        </p>
-      </div>
-
-      <div id="onlineGlobeContent">
-        <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-          <div>
-            <div style="font-size:12px; color:var(--muted);" id="lblGlobalRank">Your Global Ranking</div>
-            <div style="font-size:24px; font-weight:800; color:var(--accent);" id="userRankValue">#1,428 Worldwide</div>
+      <!-- Subpage C: Theme, Gallery Wallpaper & Focus Mode -->
+      <div id="sub-theme" class="subpage">
+        <div class="card">
+          <h3 style="margin-bottom:8px">Appearance & Wallpaper</h3>
+          <div class="row">
+            <button class="btn btn-sec btn-grow" onclick="setColorTheme('dark')">Dark Mode</button>
+            <button class="btn btn-sec btn-grow" onclick="setColorTheme('light')">Light Mode</button>
           </div>
-          <button class="btn btn-sm" onclick="copyChallengeLink()" id="btnShareChallenge">Share Challenge Link</button>
+          <label for="bgUpload">Choose Background Image from Gallery</label>
+          <input id="bgUpload" type="file" accept="image/*" onchange="handleBgUpload(event)" />
+          <button class="btn" onclick="setFocusMode(true)">Focus Mode (Wallpaper + Clock, Timer & Tasks Only)</button>
+          <button class="btn btn-sec" onclick="clearWallpaper()">Remove Background Image</button>
         </div>
+      </div>
 
-        <div class="card globe-box">
-          <h3 style="margin-bottom:4px;" id="lblLive
+      <!-- Subpage D: Profile Info -->
+      <div id="sub-profile" class="subpage">
+        <div class="card" id="profileDetailsCard"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const LANGUAGES = [
+      { code: "en", name: "English", dir: "ltr" },
+      { code: "ar", name: "العربية", dir: "rtl" },
+      { code: "fr", name: "Français", dir: "ltr" },
+      { code: "ja", name: "日本語", dir: "ltr" },
+      { code: "zh", name: "中文", dir: "ltr" },
+      { code: "hi", name: "हिन्दी", dir: "ltr" },
+      { code: "es", name: "Español", dir: "ltr" },
+      { code: "de", name: "Deutsch", dir: "ltr" },
+      { code: "ko", name: "한국어", dir: "ltr" },
+      { code: "tr", name: "Türkçe", dir: "ltr" },
+      { code: "ru", name: "Русский", dir: "ltr" },
+      { code: "it", name: "Italiano", dir: "ltr" },
+      { code: "pt", name: "Português", dir: "ltr" },
+      { code: "ur", name: "اردو", dir: "rtl" },
+      { code: "fa", name: "فارسی", dir: "rtl" }
+    ];
+
+    const COPY_PACKS = {
+      en: {
+        title: "Choose Your Language",
+        sub: "Select your preferred language to start AURA STUDY",
+        cont: "Continue",
+        greetings: [
+          "Hello! I am AURA, your study guide.",
+          "Track subjects, study timers, tasks, and global study pins.",
+          "Complete your profile questions next to save your progress."
+        ],
+        nextBtn: "Next Greeting",
+        authBtn: "Profile & Questions"
+      },
+      ar: {
+        title: "اختر لغتك",
+        sub: "اختر اللغة للبدء في تطبيق AURA STUDY",
+        cont: "متابعة",
+        greetings: [
+          "مرحباً! أنا أورا، مساعدك الدراسي التفاعلي.",
+          "نظّم موادك ومؤقت الدراسة والمهام وتابع ترتيبك العالمي.",
+          "أدخل بياناتك وأجب عن الأسئلة لحفظ تقدمك."
+        ],
+        nextBtn: "عبارة تالية",
+        authBtn: "تسجيل البيانات والأسئلة"
+      },
+      fr: {
+        title: "Choisissez votre langue",
+        sub: "Sélectionnez votre langue pour démarrer AURA STUDY",
+        cont: "Continuer",
+        greetings: [
+          "Bonjour ! Je suis AURA, votre guide d'étude.",
+          "Suivez vos matières, minuteurs, tâches et classements mondiaux.",
+          "Remplissez votre profil pour enregistrer votre progression."
+        ],
+        nextBtn: "Message suivant",
+        authBtn: "Profil et questions"
+      }
+    };
+
+    const state = JSON.parse(localStorage.getItem("aura_study_full_v1") || "{}");
+    state.lang = state.lang || "en";
+    state.studiedMinutes = state.studiedMinutes || 0;
+    state.tasks = state.tasks || [
+      { id: 1, title: "Review core formulas", subject: "Mathematics", done: false },
+      { id: 2, title: "Summarize chapter notes", subject: "Physics", done: false }
+    ];
+    let greetingIndex = 0;
+
+    function persistState() {
+      localStorage.setItem("aura_study_full_v1", JSON.stringify(state));
+    }
+
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+    }
+
+    function switchSubpage(id, btn) {
+      document.querySelectorAll(".subpage").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      if (btn) btn.classList.add("active");
+    }
+
+    function renderLanguages() {
+      const grid = document.getElementById("langGrid");
+      grid.innerHTML = "";
+      LANGUAGES.forEach(lang => {
+        const div = document.createElement("div");
+        div.className = "lang-item" + (lang.code === state.lang ? " active" : "");
+        div.textContent = lang.name;
+        div.onclick = () => {
+          state.lang = lang.code;
+          document.documentElement.lang = lang.code;
+          document.documentElement.dir = lang.dir;
+          greetingIndex = 0;
+          persistState();
+          applyLanguagePack();
+          renderLanguages();
+        };
+        grid.appendChild(div);
+      });
+    }
+
+    function applyLanguagePack() {
+      const pack = COPY_PACKS[state.lang] || COPY_PACKS.en;
+      document.getElementById("lblLangTitle").textContent = pack.title;
+      document.getElementById("lblLangSub").textContent = pack.sub;
+      document.getElementById("btnContinueLang").textContent = pack.cont;
+      document.getElementById("robotSpeech").textContent = pack.greetings[greetingIndex % pack.greetings.length];
+      document.getElementById("btnNextGreeting").textContent = pack.nextBtn;
+      document.getElementById("btnGoAuth").textContent = pack.authBtn;
+    }
+
+    function goToRobot() {
+      greetingIndex = 0;
+      applyLanguagePack();
+      showScreen("screen-robot");
+    }
+
+    function cycleRobotGreeting() {
+      const pack = COPY_PACKS[state.lang] || COPY_PACKS.en;
+      greetingIndex = (greetingIndex + 1) % pack.greetings.length;
+      document.getElementById("robotSpeech").textContent = pack.greetings[greetingIndex];
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      state.profile = {
+        name: document.getElementById("inName").value.trim(),
+        gender: document.getElementById("inGender").value,
+        age: document.getElementById("inAge").value,
+        dob: document.getElementById("inDob").value,
+        country: document.getElementById("inCountry").value.trim(),
+        email: document.getElementById("inEmail").value.trim()
+      };
+      persistState();
+      refreshWorkspace();
+      showScreen("screen-app");
+    }
+
+    function refreshWorkspace() {
+      if (state.profile) {
+        document.getElementById("topStudentName").textContent = `${state.profile.name} • ${state.profile.country}`;
+ 
